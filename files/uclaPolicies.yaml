@@ -1,0 +1,72 @@
+# ANSIBLE MANAGED
+# DO NOT EDIT
+
+---
+
+- name: Allow UCLA IP addresses
+  action: ALLOW
+  remote_addresses: [
+    "128.97.0.0/16",
+    "131.179.0.0/16",
+    "149.142.0.0/16",
+    "164.67.0.0/16",
+    "169.232.0.0/16",
+    "172.16.0.0/12",
+    "192.35.210.0/24",
+    "192.35.225.0/24",
+    "192.154.2.0/24",
+    "192.175.48.1/32",
+    "192.175.48.6/32",
+    "192.175.48.42/32"
+  ]
+
+- name: BetterStackMonitoring
+  user_agent_regex: Better Stack Better Uptime Bot|Better Uptime Bot
+  action: ALLOW
+
+- name: Siteimprove UCLA Accessibility Scanning
+  user_agent_regex: SiteimproveBot-Crawler|SiteCheck-sitecrawl by Siteimprove.com
+  action: ALLOW
+
+- name: Little Forest UCLA Accessibility Scanning
+  user_agent_regex: Little-forest-lfi
+  action: ALLOW
+
+- name: Block Alibaba
+  user_agent_regex: AliyunSecBot\/Aliyun \(AliyunSecBot@service\.alibaba\.com\)
+  action: DENY
+
+- name: Block Sogu web spider
+  user_agent_regex: Sogou web spider
+  action: DENY
+
+- name: Block amazon Quick
+  user_agent_regex: amazon-Quick-on-behalf-of-8d2b4649
+  action: DENY
+
+- name: Slow down Lyrenth
+  user_agent_regex: lyrenth.com
+  action: CHALLENGE
+  challenge:
+    difficulty: 16
+    algorithm: slow
+
+- name: Whack a mole IP with no user-agent
+  remote_addresses:
+    - "158.23.147.79/32"
+  action: CHALLENGE
+  challenge:
+    difficulty: 16
+    algorithm: slow
+
+- name: Slow down Lightpanda
+  user_agent_regex: Lightpanda
+  action: CHALLENGE
+  challenge:
+    difficulty: 16
+    algorithm: slow
+
+- name: BlockOtherBotsGettingThrough
+  action: DENY
+  remote_addresses:
+    - "183.192.0.0/10"

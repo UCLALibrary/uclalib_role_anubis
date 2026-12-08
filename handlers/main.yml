@@ -1,3 +1,23 @@
-#SPDX-License-Identifier: MIT-0
+# SPDX-License-Identifier: BSD-3-Clause
 ---
-# handlers file for uclalib_role_anubis
+
+- name: Alert
+  ansible.builtin.debug:
+    msg: "Anubis installed. Adjust Apache as needed."
+
+- name: Enable Anubis
+  ansible.builtin.service:
+    name: "anubis@default"
+    enabled: true
+  notify:
+    - Start Anubis
+
+- name: Start Anubis
+  ansible.builtin.service:
+    name: "anubis@default"
+    state: started
+
+- name: Restart Anubis
+  ansible.builtin.service:
+    name: "anubis@default"
+    state: restarted
