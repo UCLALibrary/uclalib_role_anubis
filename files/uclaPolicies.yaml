@@ -20,6 +20,12 @@
     "192.175.48.42/32"
   ]
 
+- name: Allow JMeter Testing (LSI-657)
+  action: ALLOW
+  remote_addresses: [
+    "71.81.233.198/32"
+  ]
+
 - name: BetterStackMonitoring
   user_agent_regex: Better Stack Better Uptime Bot|Better Uptime Bot
   action: ALLOW
