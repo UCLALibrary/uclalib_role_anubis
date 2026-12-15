@@ -1,7 +1,6 @@
+---
 # ANSIBLE MANAGED
 # DO NOT EDIT
-
----
 
 - name: Allow UCLA IP addresses
   action: ALLOW
